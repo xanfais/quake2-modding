@@ -782,6 +782,51 @@ void Weapon_RocketLauncher_Fire (edict_t *ent)
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 	fire_rocket (ent, start, forward, damage, 650, damage_radius, radius_damage);
 
+	start[0] += right[0] * 12;
+	start[1] += right[1] * 12;
+	start[2] += right[2] * 12;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] += right[0] * 20;
+	start[1] += right[1] * 20;
+	start[2] += right[2] * 20;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+	
+	start[0] += right[0] * 30;
+	start[1] += right[1] * 30;
+	start[2] += right[2] * 30;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] -= right[0] * 31;
+	start[1] -= right[1] * 31;
+	start[2] -= right[2] * 31;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] += right[0] * 19;
+	start[1] += right[1] * 19;
+	start[2] += right[2] * 19;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] += right[0] * 41;
+	start[1] += right[1] * 41;
+	start[2] += right[2] * 41;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] -= right[0] * 20;
+	start[1] -= right[1] * 20;
+	start[2] -= right[2] * 20;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] -= right[0] * 31;
+	start[1] -= right[1] * 31;
+	start[2] -= right[2] * 31;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
+	start[0] -= right[0] * 19;
+	start[1] -= right[1] * 19;
+	start[2] -= right[2] * 19;
+	fire_rocket(ent, start, forward, damage, 650, damage_radius, radius_damage);
+
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
 	gi.WriteShort (ent-g_edicts);
@@ -831,6 +876,7 @@ void Blaster_Fire (edict_t *ent, vec3_t g_offset, int damage, qboolean hyper, in
 
 	fire_blaster (ent, start, forward, damage, 1000, effect, hyper);
 
+
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
 	gi.WriteShort (ent-g_edicts);
@@ -859,7 +905,7 @@ void Weapon_Blaster_Fire (edict_t *ent)
 void Weapon_Blaster (edict_t *ent)
 {
 	static int	pause_frames[]	= {19, 32, 0};
-	static int	fire_frames[]	= {5, 0};
+	static int	fire_frames[]	= {1, 1};
 
 	Weapon_Generic (ent, 4, 8, 52, 55, pause_frames, fire_frames, Weapon_Blaster_Fire);
 }
@@ -1332,6 +1378,28 @@ void weapon_railgun_fire (edict_t *ent)
 	VectorSet(offset, 0, 7,  ent->viewheight-8);
 	P_ProjectSource (ent->client, ent->s.origin, offset, forward, right, start);
 	fire_rail (ent, start, forward, damage, kick);
+
+	
+	start[0] += right[0] * 6;
+	start[1] += right[1] * 6;
+	start[2] += right[2] * 6;
+	fire_rail(ent, start, forward, damage, kick);
+
+	start[0] += right[0] * 10;
+	start[1] += right[1] * 10;
+	start[2] += right[2] * 10;
+	fire_rail(ent, start, forward, damage, kick);
+
+	start[0] -= right[0] * 12;
+	start[1] -= right[1] * 12;
+	start[2] -= right[2] * 12;
+	fire_rail(ent, start, forward, damage, kick);
+
+	start[0] -= right[0] * 20;
+	start[1] -= right[1] * 20;
+	start[2] -= right[2] * 20;
+	fire_rail(ent, start, forward, damage, kick);
+
 
 	// send muzzle flash
 	gi.WriteByte (svc_muzzleflash);
